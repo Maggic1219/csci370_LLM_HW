@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A fast, private, single-input ledger for everyday spending and income.">
+  <title>Quick Ledger</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="ledger.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <div class="brand"><span class="mark" aria-hidden="true">▤</span> Quick Ledger</div>
+      <div class="tools">
+        <button id="theme" class="icon" type="button" aria-label="Switch color mode" title="Switch color mode">◐</button>
+        <details id="data-menu">
+          <summary>Data tools <span aria-hidden="true">⌄</span></summary>
+          <div class="menu">
+            <button id="csv" type="button">Export CSV</button>
+            <button id="backup" type="button">Export JSON backup</button>
+            <button id="import" type="button">Import JSON backup</button>
+          </div>
+        </details>
+        <input id="file" type="file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="entry" aria-labelledby="entry-title">
+      <h1 id="entry-title">Add a transaction</h1>
+      <p id="entry-help">Enter an amount and an optional description. Use <strong>+</strong> for income.</p>
+      <form id="add-form">
+        <label class="entry-input"><span aria-hidden="true">$</span>
+          <input id="entry" aria-label="Transaction amount and description" aria-describedby="entry-help entry-error" placeholder="-5.99 Coffee" autocomplete="off" autofocus required>
+        </label>
+        <button class="primary" type="submit">Add <span aria-hidden="true">＋</span></button>
+      </form>
+      <p id="entry-error" class="negative" role="alert" hidden></p>
+      <div class="examples" aria-label="Example entries"><code>+1500 Salary</code><code>-35.50 Groceries</code><code>12 午餐</code></div>
+    </section>
+
+    <aside id="notice" class="notice" hidden><span id="message" role="status"></span><button id="undo" type="button" hidden>Undo</button><button id="dismiss" type="button" aria-label="Dismiss notification">×</button></aside>
+
+    <section class="history" aria-labelledby="history-title">
+      <div class="heading"><h2 id="history-title">Transactions</h2><span id="count"></span></div>
+      <div class="filters">
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search" aria-label="Search descriptions" placeholder="Search descriptions" type="search"></label>
+        <select id="period" aria-label="Filter by month or year"></select>
+        <select id="type" aria-label="Filter by transaction type">
+          <option value="all">All types</option><option value="income">Income only</option><option value="expense">Expenses only</option>
+        </select>
+      </div>
+      <div id="filtered" class="filtered" aria-live="polite" hidden></div>
+      <div id="history"></div>
+    </section>
+  </main>
+
+  <footer id="summary" aria-label="Financial summary">
+    <div class="wrap summary">
+      <section aria-labelledby="month-title"><div class="period-heading"><h2 id="month-title">This Month</h2><span id="month-label"></span></div><dl id="month-stats" class="stats"></dl></section>
+      <section aria-labelledby="year-title"><div class="period-heading"><h2 id="year-title">This Year</h2><span id="year-label"></span></div><dl id="year-stats" class="stats"></dl></section>
+    </div>
+  </footer>
+
+  <dialog id="edit-dialog" aria-labelledby="edit-title">
+    <form id="edit-form">
+      <h2 id="edit-title">Edit transaction</h2>
+      <label for="edit-entry">Amount and description</label>
+      <input id="edit-entry" aria-describedby="edit-error" autocomplete="off" autofocus required>
+      <p id="edit-error" class="negative" role="alert" hidden></p>
+      <div class="actions"><button id="cancel-edit" type="button">Cancel</button><button class="primary" type="submit">Save changes</button></div>
+    </form>
+  </dialog>
+  <dialog id="import-dialog" aria-labelledby="import-title">
+    <form id="import-form">
+      <h2 id="import-title">Import backup</h2>
+      <p id="import-detail"></p>
+      <div class="actions"><button id="cancel-import" type="button">Cancel</button><button class="primary" type="submit">Replace ledger</button></div>
+    </form>
+  </dialog>
+  <template id="stat-template">
+    <div><dt></dt><dd></dd></div>
+  </template>
+</body>
+</html>
